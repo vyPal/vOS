@@ -19,18 +19,31 @@ SECTIONS {
     *(.rodata .rodata.*)
   }
 
+  .eh_frame_hdr : {
+    *(.eh_frame_hdr)
+  }
+
+  .eh_frame : {
+    *(.eh_frame)
+  }
+
   .data : {
     *(.data .data.*)
   }
 
-  _bss_start = .;
   .bss : {
+    _bss_start = .;
     *(.bss .bss.*)
     *(COMMON)
+    _bss_end = .;
   }
-  _bss_end = .;
 
-  /* Ramdisk space starts after kernel */
+  /* Kernel stack — 64KB of NOLOAD space */
+  .stack (NOLOAD) : {
+    . = . + 0x10000;
+  }
+  _stack_end = .;
+
   _kernel_end = .;
   _ramdisk_start = 0x40100000;
   _ramdisk_end = 0x80000000;

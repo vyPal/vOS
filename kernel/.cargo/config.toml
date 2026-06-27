@@ -3,8 +3,11 @@ target = "aarch64-unknown-none"
 
 [target.aarch64-unknown-none]
 rustflags = [
-    "-C", "link-arg=-Tlinker.ld",
-    "-C", "target-feature=+crt-static",
-    "-C", "relocation-model=static",
+  "-C",
+  "link-arg=-Tlinker.ld",
+  "-C",
+  "target-feature=+crt-static",
+  "-C",
+  "relocation-model=static",
 ]
-runner = "qemu-system-aarch64 -M virt -cpu cortex-a72 -m 512 -nographic -serial mon:stdio -kernel"
+runner = "qemu-system-aarch64 -machine virt,gic-version=3 -cpu cortex-a72 -m 512 -nographic -serial mon:stdio -kernel"

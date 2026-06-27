@@ -1,3 +1,5 @@
+pub mod paging;
+
 pub struct MemoryManager {
     heap_start: usize,
     heap_end: usize,
@@ -39,9 +41,30 @@ impl MemoryManager {
 }
 
 pub fn init() {
+    use crate::println;
+
+    println!("[*] Setting up page tables...");
+
+    // Initialize MAIR and TCR
+    paging::init_mair();
+    paging::init_tcr();
+
+    // Initialize global page tables
+    println!("[*] Mapping kernel code/data...");
+    paging::init_page_tables();
+
+    // Enable MMU
+    println!("[*] Enabling MMU...");
+    paging::enable_mmu();
+
+    println!("[*] MMU enabled!");
+
+    // Initialize heap allocator
     unsafe {
         MEMORY_MANAGER = Some(MemoryManager::new());
     }
+
+    println!("[*] Allocator initialized!");
 }
 
 pub fn alloc(size: usize, align: usize) -> Option<*mut u8> {
@@ -70,10 +93,4 @@ pub fn stats() -> (usize, usize, usize) {
             (0, 0, 0)
         }
     }
-}
-
-pub mod paging {
-    // TODO: Impl paging
-
-    pub fn setup_page_tables() {}
 }

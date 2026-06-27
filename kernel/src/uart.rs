@@ -1,6 +1,6 @@
 use core::ptr::{read_volatile, write_volatile};
 
-pub struct UART {
+pub struct Uart {
     base: *mut u32,
 }
 
@@ -15,9 +15,9 @@ const UART_CR: usize = 0x30;
 const UART_FR_TXFF: u32 = 1 << 5;
 const UART_FR_RXFE: u32 = 1 << 4;
 
-impl UART {
+impl Uart {
     pub fn new() -> Self {
-        UART {
+        Uart {
             base: UART_BASE as *mut u32,
         }
     }
@@ -53,7 +53,7 @@ impl UART {
         }
     }
 
-    pub fn _get_byte(&mut self) -> Option<u8> {
+    pub fn get_byte(&mut self) -> Option<u8> {
         unsafe {
             let fr = (self.base as usize + UART_FR) as *const u32;
             if (read_volatile(fr) & UART_FR_RXFE) == 0 {
